@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de áreas - Panel</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="barra">
+    <h1>Calculadora de áreas</h1>
+    <div class="barra-usuario">
+      <span>Usuario: <strong id="nombre-usuario"></strong></span>
+      <button id="btn-salir" class="boton boton-secundario" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- El contenido queda oculto hasta confirmar con el servidor que la sesión es válida -->
+  <main id="panel" class="contenido" hidden>
+
+    <!-- Mensaje de bienvenida que aparece justo después de iniciar sesión -->
+    <div id="saludo" class="saludo" role="status" hidden>
+      <span id="texto-saludo"></span>
+      <button id="cerrar-saludo" type="button" aria-label="Cerrar mensaje">&times;</button>
+    </div>
+
+    <section class="hoja">
+      <div class="rejilla">
+
+        <div class="panel-datos">
+          <h2>Datos de la figura</h2>
+
+          <div id="mensaje" class="mensaje" role="alert" hidden></div>
+
+          <form id="form-area" novalidate>
+            <div class="campo">
+              <label for="figura">Figura</label>
+              <select id="figura"></select>
+            </div>
+            <p id="formula" class="formula"></p>
+
+            <!-- Los campos de medidas se generan según la figura elegida -->
+            <div id="medidas"></div>
+
+            <button class="boton" type="submit">Calcular área</button>
+          </form>
+        </div>
+
+        <div class="panel-resultado">
+          <h2>Resultado</h2>
+          <svg id="dibujo" class="dibujo" viewBox="0 0 300 220" role="img" aria-label="Dibujo de la figura"></svg>
+          <div id="resultado" class="resultado" aria-live="polite"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="js/panel.js"></script>
+</body>
+</html>
