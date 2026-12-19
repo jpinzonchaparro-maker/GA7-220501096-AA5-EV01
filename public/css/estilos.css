@@ -1,0 +1,174 @@
+/* ==========================================================================
+   estilos.css
+   Estilos compartidos por el login (index.html) y el panel (panel.html).
+   Idea visual: una hoja de papel cuadriculado, como el cuaderno de geometría.
+   ========================================================================== */
+
+/* ---- Variables de color y tipografía ---- */
+:root {
+  --hoja: #f2f6f4;               /* fondo del papel */
+  --cuadricula: #d5e3dd;         /* líneas finas */
+  --cuadricula-fuerte: #b9cec5;  /* línea marcada cada 5 cuadros */
+  --tinta: #14213d;              /* texto y bordes */
+  --grafito: #4d5b66;            /* texto secundario */
+  --resaltador: #ffe27a;         /* mensaje de bienvenida */
+
+  --error-fondo: #fdecea;
+  --error-borde: #b3261e;
+  --error-texto: #7a1712;
+  --ok-fondo: #e4f3ec;
+  --ok-borde: #1f7a5a;
+  --ok-texto: #14513b;
+
+  --fuente-titulo: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fuente-texto);
+  line-height: 1.5;
+  color: var(--tinta);
+  background-color: var(--hoja);
+  /* Cuadrícula: dos capas (cada 24px y cada 120px) dibujadas con degradados */
+  background-image:
+    linear-gradient(var(--cuadricula-fuerte) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula-fuerte) 1px, transparent 1px),
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+h1, h2 { font-family: var(--fuente-titulo); line-height: 1.2; margin: 0; }
+p { margin: 0; }
+
+/* Foco visible para quienes navegan con teclado */
+:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+
+/* ---- Hoja (contenedor blanco con borde de tinta) ---- */
+.hoja {
+  background: #fff;
+  border: 1.5px solid var(--tinta);
+  border-radius: 6px;
+  padding: 2rem;
+}
+
+/* ---- Pantalla de acceso (login / registro) ---- */
+.pagina-acceso { display: grid; place-items: center; padding: 1.5rem; }
+.pagina-acceso .hoja { width: min(100%, 26rem); }
+.encabezado-acceso { display: flex; gap: 1rem; align-items: center; }
+.encabezado-acceso h1 { font-size: 1.6rem; }
+.encabezado-acceso svg { flex: none; }
+.subtitulo { color: var(--grafito); margin-top: 1rem; }
+
+/* Pestañas: Iniciar sesión / Crear cuenta */
+.pestanas { display: flex; border-bottom: 1.5px solid var(--tinta); margin: 1.5rem 0 1.25rem; }
+.pestanas button {
+  flex: 1;
+  padding: 0.7rem 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--grafito);
+  background: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -1.5px;
+  cursor: pointer;
+}
+.pestanas button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--tinta); }
+
+/* ---- Formularios ---- */
+.campo { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+.campo label { font-weight: 600; }
+.campo input, .campo select {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--grafito);
+  border-radius: 4px;
+}
+/* Campo con error: borde rojo (lo marca el JavaScript con aria-invalid) */
+.campo input[aria-invalid="true"] { border-color: var(--error-borde); background: #fff8f7; }
+
+.boton {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--tinta);
+  padding: 0.75rem 1.25rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.boton:hover { background: #22346a; }
+.boton-secundario { width: auto; color: var(--tinta); background: #fff; }
+.boton-secundario:hover { background: #eef2f7; }
+
+/* ---- Mensajes de error y éxito ---- */
+.mensaje {
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  border-left: 4px solid;
+  border-radius: 2px;
+}
+.mensaje[hidden] { display: none; }
+.mensaje.error { color: var(--error-texto); background: var(--error-fondo); border-left-color: var(--error-borde); }
+.mensaje.exito { color: var(--ok-texto); background: var(--ok-fondo); border-left-color: var(--ok-borde); }
+
+/* ---- Panel principal ---- */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: #fff;
+  border-bottom: 1.5px solid var(--tinta);
+}
+.barra h1 { font-size: 1.25rem; }
+.barra-usuario { display: flex; align-items: center; gap: 1rem; }
+
+.contenido { max-width: 62rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; }
+.contenido[hidden] { display: none; }
+
+/* Mensaje "Hola de nuevo": franja de resaltador amarillo */
+.saludo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  background: var(--resaltador);
+  border: 1.5px solid var(--tinta);
+  border-radius: 4px;
+}
+.saludo[hidden] { display: none; }
+.saludo button { font: inherit; font-size: 1.5rem; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.panel-datos h2, .panel-resultado h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+.formula { color: var(--grafito); margin: -0.5rem 0 1rem; }
+
+/* Dibujo de la figura */
+.dibujo { width: 100%; max-height: 15rem; }
+.dibujo .forma { fill: #dce8f7; stroke: var(--tinta); stroke-width: 2; }
+.dibujo .guia { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.dibujo text { font-family: var(--fuente-texto); font-size: 14px; fill: var(--tinta); }
+
+/* Resultado del cálculo */
+.resultado { margin-top: 1rem; font-family: var(--fuente-titulo); font-size: 2rem; min-height: 2.6rem; }
+.resultado small { font-family: var(--fuente-texto); font-size: 1rem; color: var(--grafito); }
+
+@media (max-width: 720px) {
+  .rejilla { grid-template-columns: 1fr; }
+  .hoja { padding: 1.25rem; }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de áreas - Acceso</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-acceso">
+
+  <main class="hoja">
+    <header>
+      <div class="encabezado-acceso">
+        <!-- Dibujo decorativo: triángulo rectángulo con su altura -->
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+          <polygon points="6,50 50,50 6,8" fill="#dce8f7" stroke="#14213d" stroke-width="2"/>
+          <rect x="6" y="42" width="8" height="8" fill="none" stroke="#14213d" stroke-width="1.5"/>
+        </svg>
+        <h1>Calculadora de áreas</h1>
+      </div>
+      <p class="subtitulo">Inicia sesión para calcular el área de figuras geométricas.</p>
+    </header>
+
+    <!-- Pestañas para alternar entre login y registro -->
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
+      <button type="button" role="tab" id="tab-registro" aria-selected="false" aria-controls="form-registro">Crear cuenta</button>
+    </div>
+
+    <!-- Aquí aparecen los avisos: campos vacíos, credenciales incorrectas, éxito... -->
+    <div id="mensaje" class="mensaje" role="alert" hidden></div>
+
+    <!-- "novalidate" desactiva los avisos del navegador para mostrar los nuestros -->
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="login-usuario">Usuario</label>
+        <input id="login-usuario" name="usuario" type="text" autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="login-contrasena">Contraseña</label>
+        <input id="login-contrasena" name="contrasena" type="password" autocomplete="current-password">
+      </div>
+      <button class="boton" type="submit">Iniciar sesión</button>
+    </form>
+
+    <form id="form-registro" novalidate hidden>
+      <div class="campo">
+        <label for="reg-usuario">Usuario (mínimo 3 caracteres)</label>
+        <input id="reg-usuario" name="usuario" type="text" autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="reg-contrasena">Contraseña (mínimo 6 caracteres)</label>
+        <input id="reg-contrasena" name="contrasena" type="password" autocomplete="new-password">
+      </div>
+      <div class="campo">
+        <label for="reg-confirmar">Repetir contraseña</label>
+        <input id="reg-confirmar" name="confirmar" type="password" autocomplete="new-password">
+      </div>
+      <button class="boton" type="submit">Crear cuenta</button>
+    </form>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
