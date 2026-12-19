@@ -1,0 +1,11 @@
+# Dependencias (se reinstalan con: npm install)
+node_modules/
+
+# Base de datos local de usuarios (contiene hashes de contraseñas)
+data/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+.env

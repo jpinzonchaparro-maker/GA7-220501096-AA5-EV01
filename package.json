@@ -1,0 +1,13 @@
+{
+  "name": "calculadora-areas",
+  "version": "1.0.0",
+  "description": "Servicio web de registro e inicio de sesión con un panel que calcula el área de figuras geométricas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
